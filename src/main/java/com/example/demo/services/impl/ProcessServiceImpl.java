@@ -1,5 +1,6 @@
 package com.example.demo.services.impl;
 
+import com.example.demo.models.Friend;
 import com.example.demo.services.interfaces.IProcessService;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -11,11 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -72,27 +69,56 @@ public class ProcessServiceImpl implements IProcessService {
 
     @Override
     public void highCpuUsageProcesses() {
-        Map<String, Integer> map = new HashMap<>();
-        for (int i = 0; i < 200000; i++) {
-            map.put("key" + i, i);
+        Path directoryPath = Paths.get("cpu_high_process");
+        Path logFilePath = directoryPath.resolve("process_results.log");
+
+        try {
+            Files.createDirectories(directoryPath);
+            List<String> fruits = Arrays.asList("apple", "banana", "orange", "grape", "strawberry", "pineapple");
+            Random random = new Random();
+
+            for (int j = 0; j < 10; j++) {
+                List<Friend> friends = new ArrayList<>();
+                for (int i = 99999; i < 9999999; i++) {
+                    String fruit = fruits.get(random.nextInt(fruits.size()));
+                    int number = random.nextInt(1000);
+                    friends.add(new Friend("friend" + fruit + number, "playing"));
+                }
+
+                Map<String, Friend> friendMap = new HashMap<>();
+                for (Friend friend : friends) {
+                    friendMap.put(friend.getName(), friend);
+                }
+
+                String searchName = "friendapple999999";
+
+                // --- List Search ---
+                long startTimeList = System.nanoTime();
+                boolean foundInList = false;
+                for (Friend friend : friends) {
+                    if (friend.getName().equals(searchName)) {
+                        foundInList = true;
+                        break;
+                    }
+                }
+                long endTimeList = System.nanoTime();
+                long durationList = endTimeList - startTimeList;
+                String listLog = "List search time: " + durationList + " nanoseconds. Found: " + foundInList + "\n";
+                Files.write(logFilePath, listLog.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+
+                // --- HashMap Search ---
+                long startTimeMap = System.nanoTime();
+                boolean foundInMap = friendMap.containsKey(searchName);
+                long endTimeMap = System.nanoTime();
+                long durationMap = endTimeMap - startTimeMap;
+                String mapLog = "HashMap search time: " + durationMap + " nanoseconds. Found: " + foundInMap + "\n";
+                Files.write(logFilePath, mapLog.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-
-        List<Integer> list = new ArrayList<>();
-        for (int i = 0; i < 20000; i++) {
-            list.add(i);
-        }
-
-        long startTime = System.nanoTime();
-
-        for (Integer item : list) {
-            String.valueOf(item).hashCode();
-        }
-
-        long endTime = System.nanoTime();
-        long duration = endTime - startTime;
-
-        System.out.println("List traversal time: " + duration + " nanoseconds.");
     }
+
 
     @Override
     public void largeFileProcesses() {
@@ -104,7 +130,7 @@ public class ProcessServiceImpl implements IProcessService {
 
             ProcessBuilder pb = new ProcessBuilder("./fallocate.sh");
             pb.inheritIO();
-            java.lang.Process process = pb.start();
+            Process process = pb.start();
             int exitCode = process.waitFor();
             if (exitCode != 0) {
                 throw new RuntimeException("Script execution failed with exit code: " + exitCode);
@@ -139,8 +165,8 @@ public class ProcessServiceImpl implements IProcessService {
         Path logFilePath = directoryPath.resolve("header.txt");
 
         String logContent = "Header 1\n" +
-                            "Header 2\n" +
-                            "Header 3";
+                "Header 2\n" +
+                "Header 3";
 
         try {
             Files.createDirectories(directoryPath);
@@ -156,12 +182,12 @@ public class ProcessServiceImpl implements IProcessService {
         Path logFilePath = directoryPath.resolve("dummy_process.log");
 
         String logContent = "TRACE: Starting process\n" +
-                            "ID: 12345\n" +
-                            "INFO: Process running smoothly\n" +
-                            "WARN: High memory usage detected\n" +
-                            "ERROR: NullPointerException at com.example.MyClass.doSomething:42\n" +
-                            "INFO: Continuing process...\n" +
-                            "ERROR: Connection timed out to database server.";
+                "ID: 12345\n" +
+                "INFO: Process running smoothly\n" +
+                "WARN: High memory usage detected\n" +
+                "ERROR: NullPointerException at com.example.MyClass.doSomething:42\n" +
+                "INFO: Continuing process...\n" +
+                "ERROR: Connection timed out to database server.";
 
         try {
             Files.createDirectories(directoryPath);

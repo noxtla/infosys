@@ -1,9 +1,9 @@
 package com.example.demo.repositories;
 
-import com.example.demo.models.Person;
+import com.example.demo.models.PersonDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface IPersonRepository extends JpaRepository<Person, Long> {
+public interface IPersonRepository extends JpaRepository<PersonDTO, Long> {
 }

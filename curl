@@ -1,0 +1,41 @@
+curl -X POST http://localhost:8080/processes/create-zip-files
+curl -X POST http://localhost:8080/processes/critical-process
+curl -X POST http://localhost:8080/processes/find-files
+curl -X POST http://localhost:8080/processes/high-cpu-usage
+curl -X POST http://localhost:8080/processes/generate-error-log
+curl -X POST http://localhost:8080/processes/generate-large-file
+curl -X POST http://localhost:8080/processes/generate-multiline
+curl -X POST http://localhost:8080/processes/generate-header
+
+
+
+
+# 1. Obtener todas las personas
+curl http://localhost:8080/person
+
+# 2. Obtener una persona por ID (reemplaza '1' con el ID deseado)
+curl http://localhost:8080/person/1
+
+# 3. Encontrar archivos
+curl http://localhost:8080/process/find-files
+
+# 4. Crear archivos para zip
+curl http://localhost:8080/process/create-files-for-zip
+
+# 5. Iniciar un proceso crítico
+curl http://localhost:8080/process/critical-processes
+
+# 6. Iniciar un proceso de alto uso de CPU
+curl http://localhost:8080/process/high-cpu-usage-processes
+
+# 7. Generar un archivo grande
+curl http://localhost:8080/process/large-file-processes
+
+# 8. Generar un archivo de varias líneas
+curl http://localhost:8080/process/multi-line-processes
+
+# 9. Generar un encabezado
+curl http://localhost:8080/process/header-processes
+
+# 10. Generar un log de errores
+curl http://localhost:8080/process/processes-with-errors

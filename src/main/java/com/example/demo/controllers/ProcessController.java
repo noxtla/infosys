@@ -2,63 +2,54 @@ package com.example.demo.controllers;
 
 import com.example.demo.services.interfaces.IProcessService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/processes")
+@RequestMapping("/process")
 public class ProcessController {
 
     @Autowired
     private IProcessService processService;
 
-    @PostMapping("/find-files")
-    public ResponseEntity<Void> findFiles() {
+    @GetMapping("/find-files")
+    public void findFiles() {
         processService.findFiles();
-        return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/create-zip-files")
-    public ResponseEntity<Void> createFilesForZip() {
+    @GetMapping("/create-files-for-zip")
+    public void createFilesForZip() {
         processService.createFilesForZip();
-        return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/critical-process")
-    public ResponseEntity<Void> criticalProcess() {
+    @GetMapping("/critical-processes")
+    public void criticalProcesses() {
         processService.criticalProcesses();
-        return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/high-cpu-usage")
-    public ResponseEntity<Void> highCpuUsage() {
+    @GetMapping("/high-cpu-usage-processes")
+    public void highCpuUsageProcesses() {
         processService.highCpuUsageProcesses();
-        return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/generate-error-log")
-    public ResponseEntity<Void> generateErrorLog() {
-        processService.processesWithErrors();
-        return ResponseEntity.ok().build();
-    }
-
-    @PostMapping("/generate-header")
-    public ResponseEntity<Void> generateHeader() {
-        processService.headerProcesses();
-        return ResponseEntity.ok().build();
-    }
-
-    @PostMapping("/generate-multiline")
-    public ResponseEntity<Void> generateMultiline() {
-        processService.multiLineProcesses();
-        return ResponseEntity.ok().build();
-    }
-
-    @PostMapping("/generate-large-file")
-    public ResponseEntity<Void> generateLargeFile() {
+    @GetMapping("/large-file-processes")
+    public void largeFileProcesses() {
         processService.largeFileProcesses();
-        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/multi-line-processes")
+    public void multiLineProcesses() {
+        processService.multiLineProcesses();
+    }
+
+    @GetMapping("/header-processes")
+    public void headerProcesses() {
+        processService.headerProcesses();
+    }
+
+    @GetMapping("/processes-with-errors")
+    public void processesWithErrors() {
+        processService.processesWithErrors();
     }
 }

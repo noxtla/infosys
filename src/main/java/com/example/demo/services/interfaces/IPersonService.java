@@ -1,9 +1,11 @@
 package com.example.demo.services.interfaces;
 
-import com.example.demo.models.Person;
+import com.example.demo.models.PersonDTO;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface IPersonService {
-    List<Person> listAll();
+    List<PersonDTO> getAllPeople();
+    Optional<PersonDTO> getPersonById(Long id);
 }

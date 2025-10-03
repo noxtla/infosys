@@ -1,8 +1,7 @@
 #!/bin/bash
 
-# Crear el directorio si no existe
-DIR="large_files"
-mkdir -p $DIR
+# Create a directory for large files if it doesn't exist
+mkdir -p large_files
 
-# Crear un archivo grande de 1GB
-fallocate -l 1G "$DIR/archivo_grande.bin"
+# Create a 1GB file using truncate
+truncate -s 1G large_files/large_file.txt
